@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f33">
+  <title>Cancha NATY | Sistema de Reservas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand-mark">N</div>
+      <p class="eyebrow">SISTEMA DE ADMINISTRACIÓN</p>
+      <h1>Cancha <span>NATY</span></h1>
+      <p class="muted login-copy">Registro y administración de reservas deportivas</p>
+      <form id="loginForm" class="form-stack">
+        <label>Usuario
+          <input id="loginUser" type="text" placeholder="Ingrese su usuario" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input id="loginPassword" type="password" placeholder="Ingrese su contraseña" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary btn-full" type="submit">Ingresar al sistema <span>→</span></button>
+        <p id="loginError" class="form-error" role="alert"></p>
+      </form>
+      <div class="login-hint">Acceso de demostración: <b>admin</b> / <b>naty2026</b></div>
+    </div>
+    <div class="login-aside">
+      <div class="court-lines"></div>
+      <div class="aside-content">
+        <span class="pill">LLALLAGUA · POTOSÍ</span>
+        <h2>Tu cancha,<br>mejor organizada.</h2>
+        <p>Administra clientes, organiza horarios y controla las reservas desde un solo lugar.</p>
+        <div class="aside-stats">
+          <div><strong>09:00</strong><small>APERTURA</small></div>
+          <div><strong>22:00</strong><small>CIERRE</small></div>
+          <div><strong>3</strong><small>DEPORTES</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">N</div>
+        <div><b>CANCHA NATY</b><small>GESTIÓN DE RESERVAS</small></div>
+      </div>
+      <div class="nav-label">MENÚ PRINCIPAL</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Panel principal</button>
+        <button class="nav-item" data-view="clients"><span class="nav-icon">♙</span>Clientes</button>
+        <button class="nav-item" data-view="bookings"><span class="nav-icon">▣</span>Reservas</button>
+        <button class="nav-item" data-view="availability"><span class="nav-icon">◷</span>Disponibilidad</button>
+        <button class="nav-item" data-view="payments"><span class="nav-icon">＄</span>Control de cobros</button>
+        <button class="nav-item" data-view="incomes"><span class="nav-icon">▤</span>Control de ingresos</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span>Reportes</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="live-dot"></span><div><b>Sistema activo</b><small>Datos guardados en este equipo</small></div></div>
+        <button id="logoutBtn" class="logout-btn">↪ Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="mobile-menu" aria-label="Abrir menú">☰</button>
+          <div><span class="top-eyebrow">ADMINISTRACIÓN</span><h2 id="pageTitle">Panel principal</h2></div>
+        </div>
+        <div class="topbar-right">
+          <span class="date-chip" id="todayLabel"></span>
+          <div class="user-chip"><div class="avatar">A</div><div><b>Administrador</b><small>Cuenta de gestión</small></div></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="view-dashboard" class="view active">
+          <div class="welcome-row">
+            <div><p class="eyebrow">RESUMEN GENERAL</p><h1>Bienvenido al sistema</h1><p class="muted">Aquí puedes revisar el estado de las reservas de la cancha NATY.</p></div>
+            <button class="btn btn-primary" data-action="new-booking">＋ Nueva reserva</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Reservas registradas</span><strong id="statBookings">0</strong><small>Total almacenado</small></div></article>
+            <article class="stat-card"><div class="stat-icon mint">◷</div><div><span>Reservas de hoy</span><strong id="statToday">0</strong><small>Para la fecha actual</small></div></article>
+            <article class="stat-card"><div class="stat-icon violet">♙</div><div><span>Clientes registrados</span><strong id="statClients">0</strong><small>En el sistema</small></div></article>
+            <article class="stat-card"><div class="stat-icon amber">✓</div><div><span>Horarios disponibles</span><strong id="statFree">13</strong><small>Bloques de una hora hoy</small></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Próximas reservas</h3><p>Reservas activas más cercanas</p></div><button class="text-btn" data-view="bookings">Ver todas →</button></div>
+              <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>DEPORTE</th><th>FECHA</th><th>HORARIO</th><th>ESTADO</th></tr></thead><tbody id="upcomingTable"></tbody></table></div>
+              <div id="emptyUpcoming" class="empty-state hidden">Todavía no hay reservas registradas.</div>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-heading"><div><h3>Accesos rápidos</h3><p>Operaciones frecuentes</p></div></div>
+              <button class="quick-action" data-action="new-client"><span class="quick-icon">＋</span><span><b>Registrar cliente</b><small>Agregar un nuevo usuario</small></span><i>→</i></button>
+              <button class="quick-action" data-action="new-booking"><span class="quick-icon">▣</span><span><b>Crear reserva</b><small>Asignar fecha y horario</small></span><i>→</i></button>
+              <button class="quick-action" data-view="availability"><span class="quick-icon">◷</span><span><b>Consultar disponibilidad</b><small>Revisar horarios libres</small></span><i>→</i></button>
+              <button class="quick-action" data-view="payments"><span class="quick-icon">＄</span><span><b>Registrar un cobro</b><small>Guardar el pago de una reserva</small></span><i>→</i></button>
+              <button class="quick-action" data-view="reports"><span class="quick-icon">▥</span><span><b>Consultar reportes</b><small>Resumen de clientes, reservas y pagos</small></span><i>→</i></button>
+              <div class="hours-note"><span>◷</span><div><b>Horario de atención</b><small>Todos los días · 09:00 a 22:00</small></div></div>
+            </article>
+          </div>
+          <div class="info-strip"><span class="info-symbol">i</span><p><b>Importante:</b> el sistema permite administrar clientes, reservas, disponibilidad, cobros, ingresos y reportes desde una sola plataforma.</p></div>
+        </section>
+
+        <section id="view-clients" class="view">
+          <div class="section-toolbar"><div><p class="eyebrow">DIRECTORIO</p><h1>Gestión de clientes</h1><p class="muted">Registra y consulta la información de las personas que utilizan la cancha.</p></div><button class="btn btn-primary" id="addClientBtn">＋ Nuevo cliente</button></div>
+          <div class="panel">
+            <div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="clientSearch" type="search" placeholder="Buscar por nombre, CI o teléfono..."></div><span class="result-count" id="clientCount">0 clientes</span></div>
+            <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>CÉDULA</th><th>TELÉFONO</th><th>FECHA DE REGISTRO</th><th>ACCIONES</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+            <div id="emptyClients" class="empty-state hidden">No hay clientes registrados. Selecciona “Nuevo cliente” para comenzar.</div>
+          </div>
+        </section>
+
+        <section id="view-bookings" class="view">
+          <div class="section-toolbar"><div><p class="eyebrow">PROGRAMACIÓN</p><h1>Administración de reservas</h1><p class="muted">Organiza las solicitudes y controla los horarios de la cancha.</p></div><button class="btn btn-primary" id="addBookingBtn">＋ Nueva reserva</button></div>
+          <div class="panel">
+            <div class="list-toolbar filters">
+              <div class="search-box"><span>⌕</span><input id="bookingSearch" type="search" placeholder="Buscar cliente o deporte..."></div>
+              <select id="bookingStatus"><option value="all">Todos los estados</option><option value="Activa">Activas</option><option value="Cancelada">Canceladas</option></select>
+              <input id="bookingDateFilter" type="date" aria-label="Filtrar por fecha">
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>DEPORTE</th><th>FECHA</th><th>HORARIO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="bookingsTable"></tbody></table></div>
+            <div id="emptyBookings" class="empty-state hidden">No se encontraron reservas.</div>
+          </div>
+        </section>
+
+        <section id="view-availability" class="view">
+          <div class="section-toolbar"><div><p class="eyebrow">CONTROL DE HORARIOS</p><h1>Disponibilidad de la cancha</h1><p class="muted">Consulta los horarios ocupados y libres antes de registrar una reserva.</p></div></div>
+          <div class="panel availability-panel">
+            <div class="availability-controls"><label>Seleccionar fecha<input type="date" id="availabilityDate"></label><div class="legend"><span><i class="legend-free"></i>Disponible</span><span><i class="legend-busy"></i>Reservado</span></div></div>
+            <div class="availability-summary" id="availabilitySummary"></div>
+            <div id="slotsGrid" class="slots-grid"></div>
+            <p class="footnote">Los bloques se muestran por hora, desde las 09:00 hasta las 22:00. Una reserva puede ocupar uno o varios bloques según su duración.</p>
+          </div>
+        </section>
+
+        <section id="view-payments" class="view">
+          <div class="section-toolbar"><div><p class="eyebrow">REGISTRO ECONÓMICO</p><h1>Control de cobros</h1><p class="muted">Registra los pagos realizados por el alquiler de la cancha.</p></div><button class="btn btn-primary" id="addPaymentBtn">＋ Registrar cobro</button></div>
+          <div class="stat-grid payment-stats">
+            <article class="stat-card"><div class="stat-icon mint">＄</div><div><span>Total cobrado</span><strong id="paymentTotal">Bs 0</strong><small>Pagos registrados</small></div></article>
+            <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Pagos registrados</span><strong id="paymentCount">0</strong><small>Operaciones de cobro</small></div></article>
+          </div>
+          <div class="panel"><div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="paymentSearch" type="search" placeholder="Buscar cliente o método de pago..."></div><span class="result-count" id="paymentCountLabel">0 pagos</span></div>
+            <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>RESERVA</th><th>FECHA DE PAGO</th><th>MÉTODO</th><th>MONTO</th><th>ACCIONES</th></tr></thead><tbody id="paymentsTable"></tbody></table></div><div id="emptyPayments" class="empty-state hidden">Todavía no hay cobros registrados.</div>
+          </div>
+        </section>
+        <section id="view-incomes" class="view">
+          <div class="section-toolbar"><div><p class="eyebrow">RESUMEN FINANCIERO</p><h1>Control de ingresos</h1><p class="muted">Consulta los ingresos registrados por día.</p></div></div>
+          <div class="panel income-panel"><div class="availability-controls"><label>Seleccionar día<input type="date" id="incomeDate"></label><div class="income-total"><span>INGRESO DEL DÍA</span><strong id="dailyIncome">Bs 0</strong></div></div>
+            <div class="table-wrap"><table><thead><tr><th>FECHA</th><th>CLIENTE</th><th>DEPORTE</th><th>MÉTODO</th><th>MONTO</th></tr></thead><tbody id="incomeTable"></tbody></table></div><div id="emptyIncome" class="empty-state hidden">No existen pagos registrados para esta fecha.</div>
+          </div>
+        </section>
+        <section id="view-reports" class="view">
+          <div class="section-toolbar"><div><p class="eyebrow">INFORMACIÓN DEL SISTEMA</p><h1>Reportes</h1><p class="muted">Resumen de reservas, clientes y pagos registrados.</p></div><button class="btn btn-primary" id="exportReportBtn">↓ Descargar reporte CSV</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Total de reservas</span><strong id="reportBookings">0</strong><small>Activas y canceladas</small></div></article>
+            <article class="stat-card"><div class="stat-icon violet">♙</div><div><span>Total de clientes</span><strong id="reportClients">0</strong><small>Registrados</small></div></article>
+            <article class="stat-card"><div class="stat-icon mint">＄</div><div><span>Total de pagos</span><strong id="reportPayments">0</strong><small>Operaciones registradas</small></div></article>
+            <article class="stat-card"><div class="stat-icon amber">Bs</div><div><span>Ingresos acumulados</span><strong id="reportIncome">Bs 0</strong><small>Según pagos registrados</small></div></article>
+          </div>
+          <div class="panel report-panel"><div class="panel-heading"><div><h3>Últimos movimientos de pago</h3><p>Detalle de los cobros registrados en el sistema</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>FECHA</th><th>CLIENTE</th><th>RESERVA</th><th>MONTO</th></tr></thead><tbody id="reportPaymentsTable"></tbody></table></div><div id="emptyReportPayments" class="empty-state hidden">No hay pagos para mostrar en el reporte.</div>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer">Sistema de Información para el Registro y Administración de Reservas · Cancha NATY <span>Llallagua – Potosí</span></footer>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">REGISTRO</p><h2 id="modalTitle">Nuevo registro</h2></div><button id="closeModal" class="close-btn" aria-label="Cerrar">×</button></div>
+      <form id="modalForm"><div id="modalFields" class="modal-fields"></div><p id="modalError" class="form-error"></p><div class="modal-actions"><button type="button" id="cancelModal" class="btn btn-light">Cancelar</button><button type="submit" class="btn btn-primary" id="saveModal">Guardar</button></div></form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
