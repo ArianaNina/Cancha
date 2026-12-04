@@ -5,14 +5,1114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1f33">
   <title>Cancha NATY | Sistema de Reservas</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root {
+  --navy:#0b1f33;
+  --navy2:#122d47;
+  --blue:#2367d1;
+  --blue2:#3e82e8;
+  --ink:#172b40;
+  --muted:#718096;
+  --line:#e7edf3;
+  --bg:#f4f7fb;
+  --white:#fff;
+  --green:#159b76;
+  --red:#d84c55;
+  --amber:#c88721;
+  --shadow:0 12px 34px rgba(18,45,71,.07)
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:14px
+}
+button,input,select {
+  font:inherit
+}
+button {
+  cursor:pointer
+}
+.hidden {
+  display:none!important
+}
+.login-screen {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#fff
+}
+.login-panel {
+  width:min(430px,calc(100% - 48px));
+  margin:auto;
+  padding:45px 0
+}
+.brand-mark {
+  width:54px;
+  height:54px;
+  border-radius:17px;
+  background:linear-gradient(145deg,#2d7be5,#174da6);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font:800 29px Manrope;
+  box-shadow:0 9px 22px #2367d144;
+  margin-bottom:28px
+}
+.brand-mark.small {
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  font-size:23px;
+  margin:0
+}
+.eyebrow,.top-eyebrow {
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:800;
+  color:#6382a2;
+  margin:0 0 9px
+}
+.login-panel h1 {
+  font:800 35px Manrope;
+  margin:0;
+  letter-spacing:-1.5px
+}
+.login-panel h1 span {
+  color:var(--blue)
+}
+.muted {
+  color:var(--muted);
+  line-height:1.6
+}
+.login-copy {
+  margin:8px 0 32px
+}
+.form-stack {
+  display:grid;
+  gap:18px
+}
+.form-stack label,.modal-fields label,.availability-controls label {
+  display:grid;
+  gap:8px;
+  font-weight:700;
+  color:#31485f;
+  font-size:12px
+}
+.form-stack input,.modal-fields input,.modal-fields select,.modal-fields textarea,.availability-controls input,.filters select,.filters input {
+  width:100%;
+  border:1px solid #dce5ed;
+  border-radius:9px;
+  padding:12px 13px;
+  outline:none;
+  color:var(--ink);
+  background:#fff;
+  transition:.2s
+}
+.form-stack input:focus,.modal-fields input:focus,.modal-fields select:focus,.availability-controls input:focus {
+  border-color:#6b9ce7;
+  box-shadow:0 0 0 3px #2367d116
+}
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:.2s
+}
+.btn-primary {
+  background:var(--blue);
+  color:white;
+  box-shadow:0 5px 13px #2367d12b
+}
+.btn-primary:hover {
+  background:#1858bb;
+  transform:translateY(-1px)
+}
+.btn-full {
+  width:100%;
+  margin-top:4px
+}
+.btn-light {
+  background:#f0f4f8;
+  color:#50657a
+}
+.login-hint {
+  margin-top:25px;
+  padding:12px;
+  background:#f4f7fb;
+  border-radius:8px;
+  color:#738397;
+  font-size:11px
+}
+.login-hint b {
+  color:#35516d
+}
+.form-error {
+  color:var(--red);
+  font-size:12px;
+  margin:0;
+  min-height:16px
+}
+.login-aside {
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at 85% 15%,#2869a4 0,transparent 33%),linear-gradient(145deg,#0b1f33,#102e4c 60%,#17456a);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  padding:10%
+}
+.court-lines {
+  position:absolute;
+  width:540px;
+  height:540px;
+  border:2px solid #ffffff15;
+  border-radius:50%;
+  right:-120px;
+  bottom:-150px
+}
+.court-lines:before,.court-lines:after {
+  content:"";
+  position:absolute;
+  border:2px solid #ffffff16
+}
+.court-lines:before {
+  width:250px;
+  height:540px;
+  left:143px;
+  border-top:0;
+  border-bottom:0
+}
+.court-lines:after {
+  width:540px;
+  height:190px;
+  top:175px;
+  left:-2px;
+  border-left:0;
+  border-right:0
+}
+.aside-content {
+  position:relative;
+  max-width:450px
+}
+.pill {
+  display:inline-block;
+  border:1px solid #ffffff38;
+  border-radius:50px;
+  padding:8px 12px;
+  font-size:10px;
+  letter-spacing:1.3px;
+  color:#c4d9ef
+}
+.aside-content h2 {
+  font:800 clamp(36px,4vw,57px)/1.12 Manrope;
+  letter-spacing:-2px;
+  margin:25px 0 17px
+}
+.aside-content p {
+  color:#b7c9dc;
+  max-width:350px;
+  line-height:1.8
+}
+.aside-stats {
+  display:flex;
+  gap:40px;
+  margin-top:60px
+}
+.aside-stats div {
+  display:grid;
+  gap:5px
+}
+.aside-stats strong {
+  font:800 22px Manrope
+}
+.aside-stats small {
+  font-size:9px;
+  letter-spacing:1px;
+  color:#9cb5cd
+}
+.app-shell {
+  min-height:100vh;
+  display:flex
+}
+.sidebar {
+  width:248px;
+  background:var(--navy);
+  color:#fff;
+  position:fixed;
+  inset:0 auto 0 0;
+  display:flex;
+  flex-direction:column;
+  padding:25px 16px;
+  z-index:20
+}
+.sidebar-brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 8px 34px;
+  border-bottom:1px solid #ffffff13
+}
+.sidebar-brand b {
+  display:block;
+  font:800 13px Manrope;
+  letter-spacing:.5px
+}
+.sidebar-brand small {
+  display:block;
+  color:#8fa6bc;
+  font-size:9px;
+  letter-spacing:1px;
+  margin-top:4px
+}
+.nav-label {
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#6f879e;
+  font-weight:800;
+  padding:28px 12px 12px
+}
+.main-nav {
+  display:grid;
+  gap:6px
+}
+.nav-item {
+  border:0;
+  background:transparent;
+  color:#9eb1c4;
+  text-align:left;
+  padding:13px 14px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-size:13px;
+  font-weight:600
+}
+.nav-item:hover {
+  background:#ffffff0b;
+  color:#fff
+}
+.nav-item.active {
+  background:#2367d1;
+  color:#fff;
+  box-shadow:0 7px 18px #06152570
+}
+.nav-icon {
+  font-size:18px;
+  width:20px;
+  text-align:center
+}
+.sidebar-bottom {
+  margin-top:auto
+}
+.sidebar-note {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 10px;
+  border:1px solid #ffffff17;
+  border-radius:9px;
+  margin-bottom:12px
+}
+.sidebar-note b {
+  font-size:11px;
+  display:block
+}
+.sidebar-note small {
+  font-size:9px;
+  color:#8fa6bc;
+  display:block;
+  margin-top:4px
+}
+.live-dot {
+  width:8px;
+  height:8px;
+  background:#30c99b;
+  border-radius:50%;
+  box-shadow:0 0 0 4px #30c99b22
+}
+.logout-btn {
+  border:0;
+  background:transparent;
+  color:#9eb1c4;
+  padding:12px;
+  width:100%;
+  text-align:left;
+  border-radius:8px
+}
+.logout-btn:hover {
+  background:#ffffff0b;
+  color:#fff
+}
+.main-area {
+  margin-left:248px;
+  width:calc(100% - 248px);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column
+}
+.topbar {
+  height:83px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 38px;
+  position:sticky;
+  top:0;
+  z-index:10
+}
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:13px
+}
+.top-eyebrow {
+  font-size:9px;
+  margin-bottom:4px
+}
+.topbar h2 {
+  font:800 18px Manrope;
+  margin:0
+}
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:22px
+}
+.date-chip {
+  font-size:11px;
+  color:#667b90;
+  background:#f4f7fb;
+  padding:9px 12px;
+  border-radius:8px
+}
+.user-chip {
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+.avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#e6effc;
+  color:var(--blue);
+  font-weight:800
+}
+.user-chip b {
+  font-size:11px;
+  display:block
+}
+.user-chip small {
+  font-size:9px;
+  color:#8292a4;
+  display:block;
+  margin-top:3px
+}
+.mobile-menu {
+  display:none;
+  background:none;
+  border:0;
+  font-size:20px
+}
+.content-wrap {
+  padding:31px 38px;
+  flex:1;
+  max-width:1600px;
+  width:100%;
+  margin:0 auto
+}
+.view {
+  display:none
+}
+.view.active {
+  display:block
+}
+.welcome-row,.section-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:25px
+}
+.welcome-row h1,.section-toolbar h1 {
+  font:800 25px Manrope;
+  letter-spacing:-.8px;
+  margin:0
+}
+.welcome-row .muted,.section-toolbar .muted {
+  margin:7px 0 0;
+  font-size:12px
+}
+.welcome-row .eyebrow,.section-toolbar .eyebrow {
+  margin-bottom:6px
+}
+.stat-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:22px
+}
+.stat-card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:19px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 4px 15px #122d4705
+}
+.stat-icon {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  font-size:20px
+}
+.stat-icon.blue {
+  background:#eaf2ff;
+  color:#2869cf
+}
+.stat-icon.mint {
+  background:#e6f8f2;
+  color:#159b76
+}
+.stat-icon.violet {
+  background:#f1edff;
+  color:#7754ca
+}
+.stat-icon.amber {
+  background:#fff5e6;
+  color:#c88721
+}
+.stat-card span {
+  font-size:10px;
+  color:#78899b;
+  display:block
+}
+.stat-card strong {
+  font:800 25px Manrope;
+  display:block;
+  margin:3px 0
+}
+.stat-card small {
+  font-size:9px;
+  color:#9aa8b6
+}
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);
+  gap:18px
+}
+.panel {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 4px 15px #122d4705;
+  overflow:hidden
+}
+.panel-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 21px;
+  border-bottom:1px solid #edf1f5
+}
+.panel-heading h3 {
+  font:800 14px Manrope;
+  margin:0
+}
+.panel-heading p {
+  font-size:10px;
+  color:#8b9aaa;
+  margin:5px 0 0
+}
+.text-btn {
+  border:0;
+  background:transparent;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:700
+}
+.table-wrap {
+  width:100%;
+  overflow-x:auto
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap
+}
+th {
+  text-align:left;
+  font-size:9px;
+  letter-spacing:.7px;
+  color:#8b9aaa;
+  font-weight:800;
+  padding:14px 16px;
+  background:#fbfcfe;
+  border-bottom:1px solid #edf1f5
+}
+td {
+  padding:14px 16px;
+  border-bottom:1px solid #f0f3f6;
+  font-size:11px;
+  color:#4b6074
+}
+tbody tr:last-child td {
+  border-bottom:0
+}
+.client-cell {
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+.client-avatar {
+  width:29px;
+  height:29px;
+  border-radius:9px;
+  background:#edf3fc;
+  color:#316bb9;
+  display:grid;
+  place-items:center;
+  font-weight:800
+}
+.client-cell b {
+  font-size:11px;
+  color:#263d53
+}
+.client-cell small {
+  display:block;
+  color:#97a4b1;
+  font-size:9px;
+  margin-top:3px
+}
+.sport-tag {
+  background:#eef4fc;
+  color:#416c9f;
+  border-radius:5px;
+  padding:5px 7px;
+  font-size:9px;
+  font-weight:700
+}
+.status {
+  border-radius:50px;
+  padding:5px 9px;
+  font-size:9px;
+  font-weight:800
+}
+.status.active {
+  background:#e8f8f1;
+  color:#168a65
+}
+.status.cancelled {
+  background:#fff0f0;
+  color:#c64b54
+}
+.quick-panel {
+  padding-bottom:12px
+}
+.quick-action {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px 20px;
+  background:transparent;
+  border:0;
+  text-align:left
+}
+.quick-action:hover {
+  background:#f8fafd
+}
+.quick-icon {
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  background:#eef4fc;
+  color:#2869cf;
+  display:grid;
+  place-items:center;
+  font-size:17px
+}
+.quick-action span:nth-child(2) {
+  flex:1
+}
+.quick-action b {
+  display:block;
+  font-size:11px;
+  color:#30475d
+}
+.quick-action small {
+  display:block;
+  color:#91a0af;
+  font-size:9px;
+  margin-top:4px
+}
+.quick-action i {
+  font-style:normal;
+  color:#91a0af
+}
+.hours-note {
+  margin:10px 17px 0;
+  padding:12px;
+  background:#f4f8fd;
+  border-radius:8px;
+  display:flex;
+  gap:10px;
+  color:#3271bd
+}
+.hours-note b {
+  display:block;
+  font-size:10px;
+  color:#36516b
+}
+.hours-note small {
+  display:block;
+  font-size:9px;
+  color:#8293a4;
+  margin-top:4px
+}
+.info-strip {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  margin-top:18px;
+  padding:13px 16px;
+  background:#edf5ff;
+  border:1px solid #dceaff;
+  border-radius:9px;
+  color:#55718f
+}
+.info-symbol {
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#d9eaff;
+  color:#2767b7;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:12px;
+  flex:none
+}
+.info-strip p {
+  font-size:10px;
+  margin:0;
+  line-height:1.6
+}
+.info-strip b {
+  color:#315d8c
+}
+.section-toolbar {
+  margin-bottom:22px
+}
+.list-toolbar {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 19px;
+  border-bottom:1px solid #edf1f5
+}
+.search-box {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid #e2e9f0;
+  border-radius:8px;
+  padding:0 11px;
+  min-width:260px
+}
+.search-box span {
+  font-size:20px;
+  color:#9aabba
+}
+.search-box input {
+  border:0;
+  outline:0;
+  padding:10px 0;
+  width:100%;
+  font-size:11px
+}
+.result-count {
+  margin-left:auto;
+  font-size:10px;
+  color:#8b9aaa
+}
+.filters select,.filters input {
+  width:auto;
+  min-width:155px;
+  padding:10px;
+  font-size:11px
+}
+.action-btn {
+  border:1px solid #e3eaf1;
+  background:#fff;
+  color:#56718a;
+  border-radius:6px;
+  padding:6px 9px;
+  font-size:10px;
+  font-weight:700;
+  margin-right:4px
+}
+.action-btn:hover {
+  border-color:#91b4e5;
+  color:var(--blue)
+}
+.action-btn.danger:hover {
+  border-color:#e7a5a9;
+  color:var(--red)
+}
+.empty-state {
+  text-align:center;
+  padding:35px 15px;
+  color:#91a0af;
+  font-size:11px
+}
+.availability-panel {
+  padding:22px
+}
+.availability-controls {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid #edf1f5
+}
+.availability-controls label {
+  max-width:230px
+}
+.legend {
+  display:flex;
+  gap:16px;
+  font-size:10px;
+  color:#7c8e9f
+}
+.legend span {
+  display:flex;
+  align-items:center;
+  gap:6px
+}
+.legend i {
+  width:9px;
+  height:9px;
+  border-radius:3px
+}
+.legend-free {
+  background:#dff5eb
+}
+.legend-busy {
+  background:#fce5e6
+}
+.availability-summary {
+  font-size:11px;
+  color:#61788e;
+  padding:18px 0 12px
+}
+.availability-summary b {
+  color:#1b8d68
+}
+.slots-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px
+}
+.slot {
+  border:1px solid #dcefe5;
+  background:#f3fbf7;
+  border-radius:9px;
+  padding:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+.slot b {
+  font-size:12px;
+  color:#385d4e
+}
+.slot small {
+  font-size:9px;
+  color:#268765
+}
+.slot.busy {
+  background:#fff5f5;
+  border-color:#f3dddd
+}
+.slot.busy b {
+  color:#7f4d51
+}
+.slot.busy small {
+  color:#c25b63
+}
+.footnote {
+  font-size:10px;
+  color:#9aa7b4;
+  margin:18px 0 0;
+  line-height:1.5
+}
+.app-footer {
+  padding:16px 38px;
+  border-top:1px solid var(--line);
+  background:#fff;
+  color:#95a2af;
+  font-size:9px;
+  display:flex;
+  justify-content:space-between
+}
+.app-footer span {
+  color:#71869b
+}
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#07172788;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  z-index:50
+}
+.modal {
+  width:min(520px,100%);
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 25px 80px #06152555;
+  overflow:hidden;
+  max-height:90vh;
+  overflow-y:auto
+}
+.modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 24px;
+  border-bottom:1px solid #edf1f5
+}
+.modal-header h2 {
+  font:800 18px Manrope;
+  margin:0
+}
+.modal-header .eyebrow {
+  font-size:9px;
+  margin-bottom:5px
+}
+.close-btn {
+  border:0;
+  background:#f2f5f8;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  font-size:22px;
+  color:#61768a
+}
+.modal-fields {
+  padding:22px 24px 8px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px
+}
+.modal-fields .full {
+  grid-column:1/-1
+}
+.modal-fields label {
+  font-size:11px
+}
+.modal-fields input,.modal-fields select {
+  font-size:12px;
+  padding:11px
+}
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  padding:17px 24px 22px;
+  border-top:1px solid #edf1f5;
+  margin-top:10px
+}
+.modal .form-error {
+  padding:0 24px
+}
+.toast {
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  background:#12324f;
+  color:#fff;
+  padding:13px 18px;
+  border-radius:9px;
+  box-shadow:var(--shadow);
+  font-size:11px;
+  z-index:70;
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:.25s
+}
+.toast.show {
+  opacity:1;
+  transform:translateY(0)
+}
+@media(max-width:1100px) {
+  .stat-grid {
+    grid-template-columns:repeat(2,1fr)
+  }
+  .dashboard-grid {
+    grid-template-columns:1fr
+  }
+  .content-wrap {
+    padding:25px
+  }
+  .topbar {
+    padding:0 25px
+  }
+}
+@media(max-width:760px) {
+  .login-screen {
+    grid-template-columns:1fr
+  }
+  .login-aside {
+    display:none
+  }
+  .login-panel {
+    padding:50px 0
+  }
+  .sidebar {
+    transform:translateX(-100%);
+    transition:.25s
+  }
+  .sidebar.open {
+    transform:translateX(0)
+  }
+  .main-area {
+    margin-left:0;
+    width:100%
+  }
+  .mobile-menu {
+    display:block
+  }
+  .topbar {
+    height:72px;
+    padding:0 17px
+  }
+  .topbar-right {
+    gap:8px
+  }
+  .date-chip {
+    display:none
+  }
+  .user-chip b {
+    font-size:10px
+  }
+  .content-wrap {
+    padding:22px 15px
+  }
+  .welcome-row,.section-toolbar {
+    align-items:flex-start;
+    flex-direction:column
+  }
+  .welcome-row h1,.section-toolbar h1 {
+    font-size:22px
+  }
+  .stat-grid {
+    gap:10px
+  }
+  .stat-card {
+    padding:13px;
+    gap:9px
+  }
+  .stat-icon {
+    width:35px;
+    height:35px
+  }
+  .stat-card strong {
+    font-size:21px
+  }
+  .stat-card span {
+    font-size:9px
+  }
+  .list-toolbar {
+    flex-wrap:wrap
+  }
+  .search-box {
+    min-width:100%;
+    width:100%
+  }
+  .filters select,.filters input {
+    flex:1;
+    min-width:0
+  }
+  .slots-grid {
+    grid-template-columns:repeat(2,1fr)
+  }
+  .availability-controls {
+    align-items:flex-start;
+    flex-direction:column
+  }
+  .app-footer {
+    padding:14px 16px;
+    gap:8px;
+    flex-direction:column
+  }
+  .modal-fields {
+    grid-template-columns:1fr
+  }
+  .modal-fields .full {
+    grid-column:auto
+  }
+}
+.income-panel {
+  padding:0 20px 18px
+}
+.income-panel .availability-controls {
+  padding:20px 0
+}
+.income-total {
+  display:grid;
+  gap:5px;
+  text-align:right
+}
+.income-total span {
+  font-size:9px;
+  letter-spacing:1px;
+  color:#8b9aaa;
+  font-weight:800
+}
+.income-total strong {
+  font:800 24px Manrope;
+  color:#159b76
+}
+.payment-stats {
+  margin-top:0
+}
+.report-panel {
+  margin-top:4px
+}
+  </style>
 </head>
 <body>
   <section id="loginScreen" class="login-screen">
     <div class="login-panel">
       <div class="brand-mark">N</div>
       <p class="eyebrow">SISTEMA DE ADMINISTRACIÓN</p>
-      <h1>Cancha <span>NATY</span></h1>
+      <h1>Cancha <span>NATY</span>
+  </h1>
       <p class="muted login-copy">Registro y administración de reservas deportivas</p>
       <form id="loginForm" class="form-stack">
         <label>Usuario
@@ -21,21 +1121,34 @@
         <label>Contraseña
           <input id="loginPassword" type="password" placeholder="Ingrese su contraseña" autocomplete="current-password" required>
         </label>
-        <button class="btn btn-primary btn-full" type="submit">Ingresar al sistema <span>→</span></button>
-        <p id="loginError" class="form-error" role="alert"></p>
+        <button class="btn btn-primary btn-full" type="submit">Ingresar al sistema <span>→</span>
+  </button>
+        <p id="loginError" class="form-error" role="alert">
+  </p>
       </form>
-      <div class="login-hint">Acceso de demostración: <b>admin</b> / <b>naty2026</b></div>
+      <div class="login-hint">Acceso de demostración: <b>admin</b> / <b>naty2026</b>
+  </div>
     </div>
     <div class="login-aside">
-      <div class="court-lines"></div>
+      <div class="court-lines">
+  </div>
       <div class="aside-content">
         <span class="pill">LLALLAGUA · POTOSÍ</span>
         <h2>Tu cancha,<br>mejor organizada.</h2>
         <p>Administra clientes, organiza horarios y controla las reservas desde un solo lugar.</p>
         <div class="aside-stats">
-          <div><strong>09:00</strong><small>APERTURA</small></div>
-          <div><strong>22:00</strong><small>CIERRE</small></div>
-          <div><strong>3</strong><small>DEPORTES</small></div>
+          <div>
+  <strong>09:00</strong>
+  <small>APERTURA</small>
+  </div>
+          <div>
+  <strong>22:00</strong>
+  <small>CIERRE</small>
+  </div>
+          <div>
+  <strong>3</strong>
+  <small>DEPORTES</small>
+  </div>
         </div>
       </div>
     </div>
@@ -45,20 +1158,37 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="brand-mark small">N</div>
-        <div><b>CANCHA NATY</b><small>GESTIÓN DE RESERVAS</small></div>
+        <div>
+  <b>CANCHA NATY</b>
+  <small>GESTIÓN DE RESERVAS</small>
+  </div>
       </div>
       <div class="nav-label">MENÚ PRINCIPAL</div>
       <nav class="main-nav">
-        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Panel principal</button>
-        <button class="nav-item" data-view="clients"><span class="nav-icon">♙</span>Clientes</button>
-        <button class="nav-item" data-view="bookings"><span class="nav-icon">▣</span>Reservas</button>
-        <button class="nav-item" data-view="availability"><span class="nav-icon">◷</span>Disponibilidad</button>
-        <button class="nav-item" data-view="payments"><span class="nav-icon">＄</span>Control de cobros</button>
-        <button class="nav-item" data-view="incomes"><span class="nav-icon">▤</span>Control de ingresos</button>
-        <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span>Reportes</button>
+        <button class="nav-item active" data-view="dashboard">
+  <span class="nav-icon">▦</span>Panel principal</button>
+        <button class="nav-item" data-view="clients">
+  <span class="nav-icon">♙</span>Clientes</button>
+        <button class="nav-item" data-view="bookings">
+  <span class="nav-icon">▣</span>Reservas</button>
+        <button class="nav-item" data-view="availability">
+  <span class="nav-icon">◷</span>Disponibilidad</button>
+        <button class="nav-item" data-view="payments">
+  <span class="nav-icon">＄</span>Control de cobros</button>
+        <button class="nav-item" data-view="incomes">
+  <span class="nav-icon">▤</span>Control de ingresos</button>
+        <button class="nav-item" data-view="reports">
+  <span class="nav-icon">▥</span>Reportes</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sidebar-note"><span class="live-dot"></span><div><b>Sistema activo</b><small>Datos guardados en este equipo</small></div></div>
+        <div class="sidebar-note">
+  <span class="live-dot">
+  </span>
+  <div>
+  <b>Sistema activo</b>
+  <small>Datos guardados en este equipo</small>
+  </div>
+  </div>
         <button id="logoutBtn" class="logout-btn">↪ Cerrar sesión</button>
       </div>
     </aside>
@@ -67,117 +1197,744 @@
       <header class="topbar">
         <div class="topbar-left">
           <button id="menuToggle" class="mobile-menu" aria-label="Abrir menú">☰</button>
-          <div><span class="top-eyebrow">ADMINISTRACIÓN</span><h2 id="pageTitle">Panel principal</h2></div>
+          <div>
+  <span class="top-eyebrow">ADMINISTRACIÓN</span>
+  <h2 id="pageTitle">Panel principal</h2>
+  </div>
         </div>
         <div class="topbar-right">
-          <span class="date-chip" id="todayLabel"></span>
-          <div class="user-chip"><div class="avatar">A</div><div><b>Administrador</b><small>Cuenta de gestión</small></div></div>
+          <span class="date-chip" id="todayLabel">
+  </span>
+          <div class="user-chip">
+  <div class="avatar">A</div>
+  <div>
+  <b>Administrador</b>
+  <small>Cuenta de gestión</small>
+  </div>
+  </div>
         </div>
       </header>
 
       <div class="content-wrap">
         <section id="view-dashboard" class="view active">
           <div class="welcome-row">
-            <div><p class="eyebrow">RESUMEN GENERAL</p><h1>Bienvenido al sistema</h1><p class="muted">Aquí puedes revisar el estado de las reservas de la cancha NATY.</p></div>
+            <div>
+  <p class="eyebrow">RESUMEN GENERAL</p>
+  <h1>Bienvenido al sistema</h1>
+  <p class="muted">Aquí puedes revisar el estado de las reservas de la cancha NATY.</p>
+  </div>
             <button class="btn btn-primary" data-action="new-booking">＋ Nueva reserva</button>
           </div>
           <div class="stat-grid">
-            <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Reservas registradas</span><strong id="statBookings">0</strong><small>Total almacenado</small></div></article>
-            <article class="stat-card"><div class="stat-icon mint">◷</div><div><span>Reservas de hoy</span><strong id="statToday">0</strong><small>Para la fecha actual</small></div></article>
-            <article class="stat-card"><div class="stat-icon violet">♙</div><div><span>Clientes registrados</span><strong id="statClients">0</strong><small>En el sistema</small></div></article>
-            <article class="stat-card"><div class="stat-icon amber">✓</div><div><span>Horarios disponibles</span><strong id="statFree">13</strong><small>Bloques de una hora hoy</small></div></article>
+            <article class="stat-card">
+  <div class="stat-icon blue">▣</div>
+  <div>
+  <span>Reservas registradas</span>
+  <strong id="statBookings">0</strong>
+  <small>Total almacenado</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon mint">◷</div>
+  <div>
+  <span>Reservas de hoy</span>
+  <strong id="statToday">0</strong>
+  <small>Para la fecha actual</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon violet">♙</div>
+  <div>
+  <span>Clientes registrados</span>
+  <strong id="statClients">0</strong>
+  <small>En el sistema</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon amber">✓</div>
+  <div>
+  <span>Horarios disponibles</span>
+  <strong id="statFree">13</strong>
+  <small>Bloques de una hora hoy</small>
+  </div>
+  </article>
           </div>
           <div class="dashboard-grid">
             <article class="panel">
-              <div class="panel-heading"><div><h3>Próximas reservas</h3><p>Reservas activas más cercanas</p></div><button class="text-btn" data-view="bookings">Ver todas →</button></div>
-              <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>DEPORTE</th><th>FECHA</th><th>HORARIO</th><th>ESTADO</th></tr></thead><tbody id="upcomingTable"></tbody></table></div>
+              <div class="panel-heading">
+  <div>
+  <h3>Próximas reservas</h3>
+  <p>Reservas activas más cercanas</p>
+  </div>
+  <button class="text-btn" data-view="bookings">Ver todas →</button>
+  </div>
+              <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+  <th>CLIENTE</th>
+  <th>DEPORTE</th>
+  <th>FECHA</th>
+  <th>HORARIO</th>
+  <th>ESTADO</th>
+  </tr>
+  </thead>
+  <tbody id="upcomingTable">
+  </tbody>
+  </table>
+  </div>
               <div id="emptyUpcoming" class="empty-state hidden">Todavía no hay reservas registradas.</div>
             </article>
             <article class="panel quick-panel">
-              <div class="panel-heading"><div><h3>Accesos rápidos</h3><p>Operaciones frecuentes</p></div></div>
-              <button class="quick-action" data-action="new-client"><span class="quick-icon">＋</span><span><b>Registrar cliente</b><small>Agregar un nuevo usuario</small></span><i>→</i></button>
-              <button class="quick-action" data-action="new-booking"><span class="quick-icon">▣</span><span><b>Crear reserva</b><small>Asignar fecha y horario</small></span><i>→</i></button>
-              <button class="quick-action" data-view="availability"><span class="quick-icon">◷</span><span><b>Consultar disponibilidad</b><small>Revisar horarios libres</small></span><i>→</i></button>
-              <button class="quick-action" data-view="payments"><span class="quick-icon">＄</span><span><b>Registrar un cobro</b><small>Guardar el pago de una reserva</small></span><i>→</i></button>
-              <button class="quick-action" data-view="reports"><span class="quick-icon">▥</span><span><b>Consultar reportes</b><small>Resumen de clientes, reservas y pagos</small></span><i>→</i></button>
-              <div class="hours-note"><span>◷</span><div><b>Horario de atención</b><small>Todos los días · 09:00 a 22:00</small></div></div>
+              <div class="panel-heading">
+  <div>
+  <h3>Accesos rápidos</h3>
+  <p>Operaciones frecuentes</p>
+  </div>
+  </div>
+              <button class="quick-action" data-action="new-client">
+  <span class="quick-icon">＋</span>
+  <span>
+  <b>Registrar cliente</b>
+  <small>Agregar un nuevo usuario</small>
+  </span>
+  <i>→</i>
+  </button>
+              <button class="quick-action" data-action="new-booking">
+  <span class="quick-icon">▣</span>
+  <span>
+  <b>Crear reserva</b>
+  <small>Asignar fecha y horario</small>
+  </span>
+  <i>→</i>
+  </button>
+              <button class="quick-action" data-view="availability">
+  <span class="quick-icon">◷</span>
+  <span>
+  <b>Consultar disponibilidad</b>
+  <small>Revisar horarios libres</small>
+  </span>
+  <i>→</i>
+  </button>
+              <button class="quick-action" data-view="payments">
+  <span class="quick-icon">＄</span>
+  <span>
+  <b>Registrar un cobro</b>
+  <small>Guardar el pago de una reserva</small>
+  </span>
+  <i>→</i>
+  </button>
+              <button class="quick-action" data-view="reports">
+  <span class="quick-icon">▥</span>
+  <span>
+  <b>Consultar reportes</b>
+  <small>Resumen de clientes, reservas y pagos</small>
+  </span>
+  <i>→</i>
+  </button>
+              <div class="hours-note">
+  <span>◷</span>
+  <div>
+  <b>Horario de atención</b>
+  <small>Todos los días · 09:00 a 22:00</small>
+  </div>
+  </div>
             </article>
           </div>
-          <div class="info-strip"><span class="info-symbol">i</span><p><b>Importante:</b> el sistema permite administrar clientes, reservas, disponibilidad, cobros, ingresos y reportes desde una sola plataforma.</p></div>
+          <div class="info-strip">
+  <span class="info-symbol">i</span>
+  <p>
+  <b>Importante:</b> el sistema permite administrar clientes, reservas, disponibilidad, cobros, ingresos y reportes desde una sola plataforma.</p>
+  </div>
         </section>
 
         <section id="view-clients" class="view">
-          <div class="section-toolbar"><div><p class="eyebrow">DIRECTORIO</p><h1>Gestión de clientes</h1><p class="muted">Registra y consulta la información de las personas que utilizan la cancha.</p></div><button class="btn btn-primary" id="addClientBtn">＋ Nuevo cliente</button></div>
+          <div class="section-toolbar">
+  <div>
+  <p class="eyebrow">DIRECTORIO</p>
+  <h1>Gestión de clientes</h1>
+  <p class="muted">Registra y consulta la información de las personas que utilizan la cancha.</p>
+  </div>
+  <button class="btn btn-primary" id="addClientBtn">＋ Nuevo cliente</button>
+  </div>
           <div class="panel">
-            <div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="clientSearch" type="search" placeholder="Buscar por nombre, CI o teléfono..."></div><span class="result-count" id="clientCount">0 clientes</span></div>
-            <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>CÉDULA</th><th>TELÉFONO</th><th>FECHA DE REGISTRO</th><th>ACCIONES</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+            <div class="list-toolbar">
+  <div class="search-box">
+  <span>⌕</span>
+  <input id="clientSearch" type="search" placeholder="Buscar por nombre, CI o teléfono...">
+  </div>
+  <span class="result-count" id="clientCount">0 clientes</span>
+  </div>
+            <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+  <th>CLIENTE</th>
+  <th>CÉDULA</th>
+  <th>TELÉFONO</th>
+  <th>FECHA DE REGISTRO</th>
+  <th>ACCIONES</th>
+  </tr>
+  </thead>
+  <tbody id="clientsTable">
+  </tbody>
+  </table>
+  </div>
             <div id="emptyClients" class="empty-state hidden">No hay clientes registrados. Selecciona “Nuevo cliente” para comenzar.</div>
           </div>
         </section>
 
         <section id="view-bookings" class="view">
-          <div class="section-toolbar"><div><p class="eyebrow">PROGRAMACIÓN</p><h1>Administración de reservas</h1><p class="muted">Organiza las solicitudes y controla los horarios de la cancha.</p></div><button class="btn btn-primary" id="addBookingBtn">＋ Nueva reserva</button></div>
+          <div class="section-toolbar">
+  <div>
+  <p class="eyebrow">PROGRAMACIÓN</p>
+  <h1>Administración de reservas</h1>
+  <p class="muted">Organiza las solicitudes y controla los horarios de la cancha.</p>
+  </div>
+  <button class="btn btn-primary" id="addBookingBtn">＋ Nueva reserva</button>
+  </div>
           <div class="panel">
             <div class="list-toolbar filters">
-              <div class="search-box"><span>⌕</span><input id="bookingSearch" type="search" placeholder="Buscar cliente o deporte..."></div>
-              <select id="bookingStatus"><option value="all">Todos los estados</option><option value="Activa">Activas</option><option value="Cancelada">Canceladas</option></select>
+              <div class="search-box">
+  <span>⌕</span>
+  <input id="bookingSearch" type="search" placeholder="Buscar cliente o deporte...">
+  </div>
+              <select id="bookingStatus">
+  <option value="all">Todos los estados</option>
+  <option value="Activa">Activas</option>
+  <option value="Cancelada">Canceladas</option>
+  </select>
               <input id="bookingDateFilter" type="date" aria-label="Filtrar por fecha">
             </div>
-            <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>DEPORTE</th><th>FECHA</th><th>HORARIO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="bookingsTable"></tbody></table></div>
+            <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+  <th>CLIENTE</th>
+  <th>DEPORTE</th>
+  <th>FECHA</th>
+  <th>HORARIO</th>
+  <th>ESTADO</th>
+  <th>ACCIONES</th>
+  </tr>
+  </thead>
+  <tbody id="bookingsTable">
+  </tbody>
+  </table>
+  </div>
             <div id="emptyBookings" class="empty-state hidden">No se encontraron reservas.</div>
           </div>
         </section>
 
         <section id="view-availability" class="view">
-          <div class="section-toolbar"><div><p class="eyebrow">CONTROL DE HORARIOS</p><h1>Disponibilidad de la cancha</h1><p class="muted">Consulta los horarios ocupados y libres antes de registrar una reserva.</p></div></div>
+          <div class="section-toolbar">
+  <div>
+  <p class="eyebrow">CONTROL DE HORARIOS</p>
+  <h1>Disponibilidad de la cancha</h1>
+  <p class="muted">Consulta los horarios ocupados y libres antes de registrar una reserva.</p>
+  </div>
+  </div>
           <div class="panel availability-panel">
-            <div class="availability-controls"><label>Seleccionar fecha<input type="date" id="availabilityDate"></label><div class="legend"><span><i class="legend-free"></i>Disponible</span><span><i class="legend-busy"></i>Reservado</span></div></div>
-            <div class="availability-summary" id="availabilitySummary"></div>
-            <div id="slotsGrid" class="slots-grid"></div>
+            <div class="availability-controls">
+  <label>Seleccionar fecha<input type="date" id="availabilityDate">
+  </label>
+  <div class="legend">
+  <span>
+  <i class="legend-free">
+  </i>Disponible</span>
+  <span>
+  <i class="legend-busy">
+  </i>Reservado</span>
+  </div>
+  </div>
+            <div class="availability-summary" id="availabilitySummary">
+  </div>
+            <div id="slotsGrid" class="slots-grid">
+  </div>
             <p class="footnote">Los bloques se muestran por hora, desde las 09:00 hasta las 22:00. Una reserva puede ocupar uno o varios bloques según su duración.</p>
           </div>
         </section>
 
         <section id="view-payments" class="view">
-          <div class="section-toolbar"><div><p class="eyebrow">REGISTRO ECONÓMICO</p><h1>Control de cobros</h1><p class="muted">Registra los pagos realizados por el alquiler de la cancha.</p></div><button class="btn btn-primary" id="addPaymentBtn">＋ Registrar cobro</button></div>
+          <div class="section-toolbar">
+  <div>
+  <p class="eyebrow">REGISTRO ECONÓMICO</p>
+  <h1>Control de cobros</h1>
+  <p class="muted">Registra los pagos realizados por el alquiler de la cancha.</p>
+  </div>
+  <button class="btn btn-primary" id="addPaymentBtn">＋ Registrar cobro</button>
+  </div>
           <div class="stat-grid payment-stats">
-            <article class="stat-card"><div class="stat-icon mint">＄</div><div><span>Total cobrado</span><strong id="paymentTotal">Bs 0</strong><small>Pagos registrados</small></div></article>
-            <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Pagos registrados</span><strong id="paymentCount">0</strong><small>Operaciones de cobro</small></div></article>
+            <article class="stat-card">
+  <div class="stat-icon mint">＄</div>
+  <div>
+  <span>Total cobrado</span>
+  <strong id="paymentTotal">Bs 0</strong>
+  <small>Pagos registrados</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon blue">▣</div>
+  <div>
+  <span>Pagos registrados</span>
+  <strong id="paymentCount">0</strong>
+  <small>Operaciones de cobro</small>
+  </div>
+  </article>
           </div>
-          <div class="panel"><div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="paymentSearch" type="search" placeholder="Buscar cliente o método de pago..."></div><span class="result-count" id="paymentCountLabel">0 pagos</span></div>
-            <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>RESERVA</th><th>FECHA DE PAGO</th><th>MÉTODO</th><th>MONTO</th><th>ACCIONES</th></tr></thead><tbody id="paymentsTable"></tbody></table></div><div id="emptyPayments" class="empty-state hidden">Todavía no hay cobros registrados.</div>
+          <div class="panel">
+  <div class="list-toolbar">
+  <div class="search-box">
+  <span>⌕</span>
+  <input id="paymentSearch" type="search" placeholder="Buscar cliente o método de pago...">
+  </div>
+  <span class="result-count" id="paymentCountLabel">0 pagos</span>
+  </div>
+            <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+  <th>CLIENTE</th>
+  <th>RESERVA</th>
+  <th>FECHA DE PAGO</th>
+  <th>MÉTODO</th>
+  <th>MONTO</th>
+  <th>ACCIONES</th>
+  </tr>
+  </thead>
+  <tbody id="paymentsTable">
+  </tbody>
+  </table>
+  </div>
+  <div id="emptyPayments" class="empty-state hidden">Todavía no hay cobros registrados.</div>
           </div>
         </section>
         <section id="view-incomes" class="view">
-          <div class="section-toolbar"><div><p class="eyebrow">RESUMEN FINANCIERO</p><h1>Control de ingresos</h1><p class="muted">Consulta los ingresos registrados por día.</p></div></div>
-          <div class="panel income-panel"><div class="availability-controls"><label>Seleccionar día<input type="date" id="incomeDate"></label><div class="income-total"><span>INGRESO DEL DÍA</span><strong id="dailyIncome">Bs 0</strong></div></div>
-            <div class="table-wrap"><table><thead><tr><th>FECHA</th><th>CLIENTE</th><th>DEPORTE</th><th>MÉTODO</th><th>MONTO</th></tr></thead><tbody id="incomeTable"></tbody></table></div><div id="emptyIncome" class="empty-state hidden">No existen pagos registrados para esta fecha.</div>
+          <div class="section-toolbar">
+  <div>
+  <p class="eyebrow">RESUMEN FINANCIERO</p>
+  <h1>Control de ingresos</h1>
+  <p class="muted">Consulta los ingresos registrados por día.</p>
+  </div>
+  </div>
+          <div class="panel income-panel">
+  <div class="availability-controls">
+  <label>Seleccionar día<input type="date" id="incomeDate">
+  </label>
+  <div class="income-total">
+  <span>INGRESO DEL DÍA</span>
+  <strong id="dailyIncome">Bs 0</strong>
+  </div>
+  </div>
+            <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+  <th>FECHA</th>
+  <th>CLIENTE</th>
+  <th>DEPORTE</th>
+  <th>MÉTODO</th>
+  <th>MONTO</th>
+  </tr>
+  </thead>
+  <tbody id="incomeTable">
+  </tbody>
+  </table>
+  </div>
+  <div id="emptyIncome" class="empty-state hidden">No existen pagos registrados para esta fecha.</div>
           </div>
         </section>
         <section id="view-reports" class="view">
-          <div class="section-toolbar"><div><p class="eyebrow">INFORMACIÓN DEL SISTEMA</p><h1>Reportes</h1><p class="muted">Resumen de reservas, clientes y pagos registrados.</p></div><button class="btn btn-primary" id="exportReportBtn">↓ Descargar reporte CSV</button></div>
+          <div class="section-toolbar">
+  <div>
+  <p class="eyebrow">INFORMACIÓN DEL SISTEMA</p>
+  <h1>Reportes</h1>
+  <p class="muted">Resumen de reservas, clientes y pagos registrados.</p>
+  </div>
+  <button class="btn btn-primary" id="exportReportBtn">↓ Descargar reporte CSV</button>
+  </div>
           <div class="stat-grid">
-            <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Total de reservas</span><strong id="reportBookings">0</strong><small>Activas y canceladas</small></div></article>
-            <article class="stat-card"><div class="stat-icon violet">♙</div><div><span>Total de clientes</span><strong id="reportClients">0</strong><small>Registrados</small></div></article>
-            <article class="stat-card"><div class="stat-icon mint">＄</div><div><span>Total de pagos</span><strong id="reportPayments">0</strong><small>Operaciones registradas</small></div></article>
-            <article class="stat-card"><div class="stat-icon amber">Bs</div><div><span>Ingresos acumulados</span><strong id="reportIncome">Bs 0</strong><small>Según pagos registrados</small></div></article>
+            <article class="stat-card">
+  <div class="stat-icon blue">▣</div>
+  <div>
+  <span>Total de reservas</span>
+  <strong id="reportBookings">0</strong>
+  <small>Activas y canceladas</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon violet">♙</div>
+  <div>
+  <span>Total de clientes</span>
+  <strong id="reportClients">0</strong>
+  <small>Registrados</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon mint">＄</div>
+  <div>
+  <span>Total de pagos</span>
+  <strong id="reportPayments">0</strong>
+  <small>Operaciones registradas</small>
+  </div>
+  </article>
+            <article class="stat-card">
+  <div class="stat-icon amber">Bs</div>
+  <div>
+  <span>Ingresos acumulados</span>
+  <strong id="reportIncome">Bs 0</strong>
+  <small>Según pagos registrados</small>
+  </div>
+  </article>
           </div>
-          <div class="panel report-panel"><div class="panel-heading"><div><h3>Últimos movimientos de pago</h3><p>Detalle de los cobros registrados en el sistema</p></div></div>
-            <div class="table-wrap"><table><thead><tr><th>FECHA</th><th>CLIENTE</th><th>RESERVA</th><th>MONTO</th></tr></thead><tbody id="reportPaymentsTable"></tbody></table></div><div id="emptyReportPayments" class="empty-state hidden">No hay pagos para mostrar en el reporte.</div>
+          <div class="panel report-panel">
+  <div class="panel-heading">
+  <div>
+  <h3>Últimos movimientos de pago</h3>
+  <p>Detalle de los cobros registrados en el sistema</p>
+  </div>
+  </div>
+            <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+  <th>FECHA</th>
+  <th>CLIENTE</th>
+  <th>RESERVA</th>
+  <th>MONTO</th>
+  </tr>
+  </thead>
+  <tbody id="reportPaymentsTable">
+  </tbody>
+  </table>
+  </div>
+  <div id="emptyReportPayments" class="empty-state hidden">No hay pagos para mostrar en el reporte.</div>
           </div>
         </section>
       </div>
-      <footer class="app-footer">Sistema de Información para el Registro y Administración de Reservas · Cancha NATY <span>Llallagua – Potosí</span></footer>
+      <footer class="app-footer">Sistema de Información para el Registro y Administración de Reservas · Cancha NATY <span>Llallagua – Potosí</span>
+  </footer>
     </main>
   </div>
 
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">REGISTRO</p><h2 id="modalTitle">Nuevo registro</h2></div><button id="closeModal" class="close-btn" aria-label="Cerrar">×</button></div>
-      <form id="modalForm"><div id="modalFields" class="modal-fields"></div><p id="modalError" class="form-error"></p><div class="modal-actions"><button type="button" id="cancelModal" class="btn btn-light">Cancelar</button><button type="submit" class="btn btn-primary" id="saveModal">Guardar</button></div></form>
+      <div class="modal-header">
+  <div>
+  <p class="eyebrow" id="modalEyebrow">REGISTRO</p>
+  <h2 id="modalTitle">Nuevo registro</h2>
+  </div>
+  <button id="closeModal" class="close-btn" aria-label="Cerrar">×</button>
+  </div>
+      <form id="modalForm">
+  <div id="modalFields" class="modal-fields">
+  </div>
+  <p id="modalError" class="form-error">
+  </p>
+  <div class="modal-actions">
+  <button type="button" id="cancelModal" class="btn btn-light">Cancelar</button>
+  <button type="submit" class="btn btn-primary" id="saveModal">Guardar</button>
+  </div>
+  </form>
     </div>
   </div>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="js/app.js"></script>
+  <div id="toast" class="toast" role="status">
+  </div>
+  <script>
+const STORAGE_KEYS = {
+    clients: "naty_clients_v1",
+    bookings: "naty_bookings_v1",
+    payments: "naty_payments_v1"
+}
+;
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const todayISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+;
+const fmtDate = (iso) => {
+    if(!iso) return "—";
+    const [y,m,d]=iso.split("-");
+    return `${d}/${m}/${y}`;
+}
+;
+const escapeHTML = (v="") => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let clients = JSON.parse(localStorage.getItem(STORAGE_KEYS.clients) || "null");
+let bookings = JSON.parse(localStorage.getItem(STORAGE_KEYS.bookings) || "null");
+let payments = JSON.parse(localStorage.getItem(STORAGE_KEYS.payments) || "[]");
+if(!clients){ clients = [
+ {id:1,name:"María Fernanda Rojas",ci:"7284512",phone:"72450123",created:todayISO()},
+ {id:2,name:"José Luis Quispe",ci:"8451290",phone:"73890214",created:todayISO()},
+ {id:3,name:"Daniela Flores Mamani",ci:"9123674",phone:"69641258",created:todayISO()}
+]; saveClients(); }
+if(!bookings){ bookings = []; saveBookings(); }
+let modalMode = "", editingId = null, toastTimer;
+function saveClients(){localStorage.setItem(STORAGE_KEYS.clients,JSON.stringify(clients));}
+function saveBookings(){localStorage.setItem(STORAGE_KEYS.bookings,JSON.stringify(bookings));}
+function savePayments(){localStorage.setItem(STORAGE_KEYS.payments,JSON.stringify(payments));}
+function money(n){return "Bs "+Number(n||0).toLocaleString("es-BO",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function getBooking(id){return bookings.find(b=>b.id===Number(id));}
+function showToast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
+function initials(name){return (name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();}
+function getClient(id){return clients.find(c=>c.id===Number(id));}
+function activeBookings(){return bookings.filter(b=>b.status!=="Cancelada");}
+function timeToMin(t){const [h,m]=t.split(":").map(Number);return h*60+m;}
+function overlaps(aStart,aEnd,bStart,bEnd){return timeToMin(aStart)<timeToMin(bEnd) && timeToMin(bStart)<timeToMin(aEnd);}
+function conflict(date,start,end,ignoreId=null){return activeBookings().find(b=>b.date===date && b.id!==ignoreId && overlaps(start,end,b.start,b.end));}
+function clientCell(c){return `<div class="client-cell">
+  <span class="client-avatar">${escapeHTML(initials(c?.name||"Cliente"))}</span>
+  <span>
+  <b>${escapeHTML(c?.name||"Cliente no encontrado")}</b>
+  <small>${escapeHTML(c?.phone||"")}</small>
+  </span>
+  </div>`;}
+function statusBadge(status){return `<span class="status ${status==="Activa"?"active":"cancelled"}">${escapeHTML(status)}</span>`;}
+function renderAll(){renderDashboard();renderClients();renderBookings();renderAvailability();renderPayments();renderIncomes();renderReports();}
+function renderDashboard(){
+ $("#statBookings").textContent=bookings.length;
+ $("#statToday").textContent=activeBookings().filter(b=>b.date===todayISO()).length;
+ $("#statClients").textContent=clients.length;
+ const today=activeBookings().filter(b=>b.date===todayISO());
+ let busy=0; for(let h=9;h<22;h++){if(today.some(b=>timeToMin(b.start)<(h+1)*60 && timeToMin(b.end)>h*60))busy++;}
+ $("#statFree").textContent=13-busy;
+ const rows=activeBookings().filter(b=>b.date>=todayISO()).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,6);
+ $("#upcomingTable").innerHTML=rows.map(b=>{const c=getClient(b.clientId);return `<tr>
+  <td>${clientCell(c)}</td>
+  <td>
+  <span class="sport-tag">${escapeHTML(b.sport)}</span>
+  </td>
+  <td>${fmtDate(b.date)}</td>
+  <td>${b.start} – ${b.end}</td>
+  <td>${statusBadge(b.status)}</td>
+  </tr>`}).join("");
+ $("#emptyUpcoming").classList.toggle("hidden",rows.length>0);
+}
+function renderClients(){
+ const q=($("#clientSearch")?.value||"").toLowerCase();
+ const list=clients.filter(c=>[c.name,c.ci,c.phone].join(" ").toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ $("#clientsTable").innerHTML=list.map(c=>`<tr>
+  <td>${clientCell(c)}</td>
+  <td>${escapeHTML(c.ci)}</td>
+  <td>${escapeHTML(c.phone)}</td>
+  <td>${fmtDate(c.created)}</td>
+  <td>
+  <button class="action-btn" data-edit-client="${c.id}">Editar</button>
+  <button class="action-btn danger" data-delete-client="${c.id}">Eliminar</button>
+  </td>
+  </tr>`).join("");
+ $("#clientCount").textContent=`${list.length} cliente${list.length===1?"":"s"}`;
+ $("#emptyClients").classList.toggle("hidden",list.length>0);
+}
+function renderBookings(){
+ const q=($("#bookingSearch")?.value||"").toLowerCase(), st=$("#bookingStatus")?.value||"all", dt=$("#bookingDateFilter")?.value||"";
+ const list=bookings.filter(b=>{const c=getClient(b.clientId);return (!q||`${c?.name||""} ${b.sport}`.toLowerCase().includes(q))&&(st==="all"||b.status===st)&&(!dt||b.date===dt)}).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+ $("#bookingsTable").innerHTML=list.map(b=>{const c=getClient(b.clientId);return `<tr>
+  <td>${clientCell(c)}</td>
+  <td>
+  <span class="sport-tag">${escapeHTML(b.sport)}</span>
+  </td>
+  <td>${fmtDate(b.date)}</td>
+  <td>${b.start} – ${b.end}</td>
+  <td>${statusBadge(b.status)}</td>
+  <td>${b.status==="Activa"?`<button class="action-btn" data-edit-booking="${b.id}">Editar</button>
+  <button class="action-btn danger" data-cancel-booking="${b.id}">Cancelar</button>`:`<button class="action-btn" data-delete-booking="${b.id}">Eliminar</button>`}</td>
+  </tr>`}).join("");
+ $("#emptyBookings").classList.toggle("hidden",list.length>0);
+}
+function renderAvailability(){
+ const date=$("#availabilityDate")?.value||todayISO(); const day=activeBookings().filter(b=>b.date===date);
+ const busySlots=[]; for(let h=9;h<22;h++){const b=day.find(x=>timeToMin(x.start)<(h+1)*60&&timeToMin(x.end)>h*60);busySlots.push({h,b});}
+ const free=busySlots.filter(x=>!x.b).length;
+ $("#availabilitySummary").innerHTML=`Para el <b>${fmtDate(date)}</b> hay <b>${free} bloques disponibles</b> y <b>${13-free} bloques reservados</b>.`;
+ $("#slotsGrid").innerHTML=busySlots.map(x=>`<div class="slot ${x.b?"busy":""}">
+  <b>${String(x.h).padStart(2,"0")}:00 – ${String(x.h+1).padStart(2,"0")}:00</b>
+  <small>${x.b?"Reservado":"Disponible"}</small>
+  </div>`).join("");
+}
+
+function renderPayments(){
+ const q=($("#paymentSearch")?.value||"").toLowerCase();
+ const list=payments.filter(p=>{const b=getBooking(p.bookingId),c=getClient(b?.clientId);return `${c?.name||""} ${p.method||""}`.toLowerCase().includes(q)}).sort((a,b)=>b.date.localeCompare(a.date));
+ $("#paymentTotal").textContent=money(payments.reduce((s,p)=>s+Number(p.amount||0),0));
+ $("#paymentCount").textContent=payments.length;$("#paymentCountLabel").textContent=`${list.length} pago${list.length===1?"":"s"}`;
+ $("#paymentsTable").innerHTML=list.map(p=>{const b=getBooking(p.bookingId),c=getClient(b?.clientId);return `<tr>
+  <td>${clientCell(c)}</td>
+  <td>${b?`${fmtDate(b.date)} · ${b.start}-${b.end}`:"Reserva no encontrada"}</td>
+  <td>${fmtDate(p.date)}</td>
+  <td>${escapeHTML(p.method)}</td>
+  <td>
+  <b>${money(p.amount)}</b>
+  </td>
+  <td>
+  <button class="action-btn" data-edit-payment="${p.id}">Editar</button>
+  <button class="action-btn danger" data-delete-payment="${p.id}">Eliminar</button>
+  </td>
+  </tr>`}).join("");
+ $("#emptyPayments").classList.toggle("hidden",list.length>0);
+}
+function renderIncomes(){
+ const date=$("#incomeDate")?.value||todayISO(),list=payments.filter(p=>p.date===date);
+ $("#dailyIncome").textContent=money(list.reduce((s,p)=>s+Number(p.amount||0),0));
+ $("#incomeTable").innerHTML=list.map(p=>{const b=getBooking(p.bookingId),c=getClient(b?.clientId);return `<tr>
+  <td>${fmtDate(p.date)}</td>
+  <td>${escapeHTML(c?.name||"Cliente")}</td>
+  <td>${escapeHTML(b?.sport||"—")}</td>
+  <td>${escapeHTML(p.method)}</td>
+  <td>
+  <b>${money(p.amount)}</b>
+  </td>
+  </tr>`}).join("");
+ $("#emptyIncome").classList.toggle("hidden",list.length>0);
+}
+function renderReports(){
+ $("#reportBookings").textContent=bookings.length;$("#reportClients").textContent=clients.length;
+ $("#reportPayments").textContent=payments.length;$("#reportIncome").textContent=money(payments.reduce((s,p)=>s+Number(p.amount||0),0));
+ const list=[...payments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+ $("#reportPaymentsTable").innerHTML=list.map(p=>{const b=getBooking(p.bookingId),c=getClient(b?.clientId);return `<tr>
+  <td>${fmtDate(p.date)}</td>
+  <td>${escapeHTML(c?.name||"Cliente")}</td>
+  <td>${b?`${fmtDate(b.date)} · ${b.start}-${b.end}`:"—"}</td>
+  <td>
+  <b>${money(p.amount)}</b>
+  </td>
+  </tr>`}).join("");
+ $("#emptyReportPayments").classList.toggle("hidden",list.length>0);
+}
+function exportReport(){
+ const rows=[["Fecha de pago","Cliente","Deporte","Fecha de reserva","Horario","Método","Monto (Bs)"]];
+ payments.forEach(p=>{const b=getBooking(p.bookingId),c=getClient(b?.clientId);rows.push([p.date,c?.name||"Cliente",b?.sport||"",b?.date||"",b?`${b.start}-${b.end}`:"",p.method,p.amount]);});
+ const csv="\\uFEFF"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="reporte_cancha_naty.csv";a.click();URL.revokeObjectURL(url);showToast("Reporte descargado correctamente.");
+}
+function switchView(view){
+ $$(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${view}`));
+ $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ const titles={dashboard:"Panel principal",clients:"Clientes",bookings:"Reservas",availability:"Disponibilidad",payments:"Control de cobros",incomes:"Control de ingresos",reports:"Reportes"};
+ $("#pageTitle").textContent=titles[view]||"Panel principal";
+ $("#sidebar").classList.remove("open");
+ if(view==="availability")renderAvailability();
+ if(view==="payments")renderPayments();
+ if(view==="incomes")renderIncomes();
+ if(view==="reports")renderReports();
+}
+function openModal(mode,id=null){
+ modalMode=mode;editingId=id;$("#modalError").textContent="";$("#modalFields").innerHTML="";
+ const isClient=mode==="client", isPayment=mode==="payment"; const current=isClient?clients.find(c=>c.id===id):isPayment?payments.find(p=>p.id===id):bookings.find(b=>b.id===id);
+ $("#modalEyebrow").textContent=isClient?"DIRECTORIO DE CLIENTES":isPayment?"REGISTRO ECONÓMICO":"PROGRAMACIÓN DE HORARIOS";
+ $("#modalTitle").textContent=(id?"Editar ":"Nuevo ")+(isClient?"cliente":isPayment?"cobro":"reserva");
+ $("#saveModal").textContent=id?"Guardar cambios":(isClient?"Registrar cliente":isPayment?"Registrar cobro":"Registrar reserva");
+ if(isClient){
+  $("#modalFields").innerHTML=`
+<label class="full">Nombre completo<input name="name" maxlength="90" required value="${escapeHTML(current?.name||"")}" placeholder="Ej. Juan Pérez Mamani">
+  </label>
+<label>Cédula de identidad<input name="ci" maxlength="20" required value="${escapeHTML(current?.ci||"")}" placeholder="Número de CI">
+  </label>
+<label>Teléfono<input name="phone" maxlength="20" required value="${escapeHTML(current?.phone||"")}" placeholder="Número de contacto">
+  </label>`;
+ }else if(isPayment){
+  const eligible=bookings.filter(b=>b.status==="Activa");
+  if(!eligible.length){showToast("Primero debes registrar una reserva activa.");return;}
+  const options=eligible.map(b=>{const c=getClient(b.clientId);return `<option value="${b.id}" ${Number(current?.bookingId)===b.id?"selected":""}>${escapeHTML(c?.name||"Cliente")} · ${fmtDate(b.date)} · ${b.start}-${b.end} · ${escapeHTML(b.sport)}</option>`}).join("");
+  $("#modalFields").innerHTML=`
+<label class="full">Reserva<select name="bookingId" required>${options}</select>
+  </label>
+<label>Monto (Bs)<input name="amount" type="number" min="0.01" step="0.01" required value="${current?.amount||""}" placeholder="Ej. 80">
+  </label>
+<label>Fecha de pago<input name="date" type="date" max="${todayISO()}" required value="${current?.date||todayISO()}">
+  </label>
+<label class="full">Método de pago<select name="method" required>${["Efectivo","QR","Transferencia"].map(m=>`<option ${current?.method===m?"selected":""}>${m}</option>`).join("")}</select>
+  </label>`;
+ }else{
+  if(!clients.length){showToast("Primero debes registrar un cliente.");return;}
+  const options=clients.map(c=>`<option value="${c.id}" ${Number(current?.clientId)===c.id?"selected":""}>${escapeHTML(c.name)}</option>`).join("");
+  $("#modalFields").innerHTML=`
+<label class="full">Cliente<select name="clientId" required>${options}</select>
+  </label>
+<label>Deporte<select name="sport" required>${["Wally","Básquetbol","Fútbol de salón"].map(s=>`<option ${current?.sport===s?"selected":""}>${s}</option>`).join("")}</select>
+  </label>
+<label>Fecha<input name="date" type="date" min="${todayISO()}" required value="${current?.date||todayISO()}">
+  </label>
+<label>Hora de inicio<input name="start" type="time" min="09:00" max="21:00" required value="${current?.start||"09:00"}">
+  </label>
+<label>Hora de finalización<input name="end" type="time" min="10:00" max="22:00" required value="${current?.end||"10:00"}">
+  </label>
+<label class="full">Observación (opcional)<input name="notes" maxlength="160" value="${escapeHTML(current?.notes||"")}" placeholder="Detalle adicional de la reserva">
+  </label>`;
+ }
+ $("#modalBackdrop").classList.remove("hidden");
+}
+function closeModal(){$("#modalBackdrop").classList.add("hidden");$("#modalForm").reset();}
+$("#modalForm").addEventListener("submit",e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+ if(modalMode==="client"){
+  const duplicate=clients.find(c=>c.ci.trim().toLowerCase()===data.ci.trim().toLowerCase()&&c.id!==editingId);
+  if(duplicate){$("#modalError").textContent="Ya existe un cliente registrado con esa cédula.";return;}
+  if(editingId){Object.assign(clients.find(c=>c.id===editingId),{name:data.name.trim(),ci:data.ci.trim(),phone:data.phone.trim()});showToast("Datos del cliente actualizados.");}
+  else{clients.push({id:Date.now(),name:data.name.trim(),ci:data.ci.trim(),phone:data.phone.trim(),created:todayISO()});showToast("Cliente registrado correctamente.");}
+  saveClients();
+ }else if(modalMode==="payment"){
+  const amount=Number(data.amount);
+  if(!Number.isFinite(amount)||amount<=0){$("#modalError").textContent="Ingresa un monto válido mayor que cero.";return;}
+  const duplicate=payments.find(p=>p.bookingId===Number(data.bookingId)&&p.id!==editingId);
+  if(duplicate){$("#modalError").textContent="Esta reserva ya tiene un cobro registrado. Edita el cobro existente.";return;}
+  const obj={bookingId:Number(data.bookingId),amount,date:data.date,method:data.method};
+  if(editingId){Object.assign(payments.find(p=>p.id===editingId),obj);showToast("Cobro actualizado correctamente.");}
+  else{payments.push({id:Date.now(),...obj});showToast("Cobro registrado correctamente.");}
+  savePayments();
+ }else{
+  const start=timeToMin(data.start),end=timeToMin(data.end);
+  if(!data.date||data.date<todayISO()){$("#modalError").textContent="Selecciona una fecha válida desde hoy.";return;}
+  if(start<540||end>1320||end<=start){$("#modalError").textContent="El horario debe estar entre 09:00 y 22:00 y la hora final debe ser posterior a la inicial.";return;}
+  const conflictBooking=conflict(data.date,data.start,data.end,editingId);
+  if(conflictBooking){$("#modalError").textContent=`Ese horario se cruza con otra reserva (${conflictBooking.start}–${conflictBooking.end}). Selecciona otro horario.`;return;}
+  const obj={clientId:Number(data.clientId),sport:data.sport,date:data.date,start:data.start,end:data.end,notes:data.notes.trim(),status:"Activa"};
+  if(editingId){Object.assign(bookings.find(b=>b.id===editingId),obj);showToast("Reserva actualizada correctamente.");}
+  else{bookings.push({id:Date.now(),...obj});showToast("Reserva registrada correctamente.");}
+  saveBookings();
+ }
+ closeModal();renderAll();
+});
+function deleteClient(id){
+ const has=bookings.some(b=>b.clientId===id&&b.status==="Activa");
+ if(has){showToast("No se puede eliminar: el cliente tiene reservas activas.");return;}
+ if(!confirm("¿Deseas eliminar este cliente?"))return;
+ clients=clients.filter(c=>c.id!==id);saveClients();renderAll();showToast("Cliente eliminado.");
+}
+function cancelBooking(id){
+ if(!confirm("¿Deseas cancelar esta reserva? El horario volverá a estar disponible."))return;
+ const b=bookings.find(x=>x.id===id);if(b)b.status="Cancelada";
+ saveBookings();renderAll();showToast("Reserva cancelada. Horario liberado.");
+}
+function deleteBooking(id){if(!confirm("¿Eliminar definitivamente esta reserva cancelada?"))return;bookings=bookings.filter(b=>b.id!==id);saveBookings();renderAll();showToast("Reserva eliminada.");}
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();if($("#loginUser").value.trim()==="admin"&&$("#loginPassword").value==="naty2026"){$("#loginScreen").classList.add("hidden");$("#app").classList.remove("hidden");$("#todayLabel").textContent=new Date().toLocaleDateString("es-BO",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});renderAll();}else $("#loginError").textContent="Usuario o contraseña incorrectos. Verifica tus datos.";});
+$("#logoutBtn").addEventListener("click",()=>{if(confirm("¿Deseas cerrar la sesión?")){$("#app").classList.add("hidden");$("#loginScreen").classList.remove("hidden");$("#loginPassword").value="";}});
+$$(".nav-item").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+document.addEventListener("click",e=>{
+ const view=e.target.closest("[data-view]");if(view&&!view.classList.contains("nav-item"))switchView(view.dataset.view);
+ const action=e.target.closest("[data-action]")?.dataset.action;if(action==="new-client")openModal("client");if(action==="new-booking")openModal("booking");
+ const editC=e.target.closest("[data-edit-client]");if(editC)openModal("client",Number(editC.dataset.editClient));
+ const delC=e.target.closest("[data-delete-client]");if(delC)deleteClient(Number(delC.dataset.deleteClient));
+ const editB=e.target.closest("[data-edit-booking]");if(editB)openModal("booking",Number(editB.dataset.editBooking));
+ const cancelB=e.target.closest("[data-cancel-booking]");if(cancelB)cancelBooking(Number(cancelB.dataset.cancelBooking));
+ const delB=e.target.closest("[data-delete-booking]");if(delB)deleteBooking(Number(delB.dataset.deleteBooking));
+ const editP=e.target.closest("[data-edit-payment]");if(editP)openModal("payment",Number(editP.dataset.editPayment));
+ const delP=e.target.closest("[data-delete-payment]");if(delP&&confirm("¿Eliminar este registro de cobro?")){payments=payments.filter(p=>p.id!==Number(delP.dataset.deletePayment));savePayments();renderAll();showToast("Cobro eliminado.");}
+});
+$("#addClientBtn").addEventListener("click",()=>openModal("client"));
+$("#addBookingBtn").addEventListener("click",()=>openModal("booking"));
+$("#addPaymentBtn").addEventListener("click",()=>openModal("payment"));
+$("#paymentSearch").addEventListener("input",renderPayments);
+$("#incomeDate").value=todayISO();$("#incomeDate").addEventListener("change",renderIncomes);
+$("#exportReportBtn").addEventListener("click",exportReport);
+$("#closeModal").addEventListener("click",closeModal);$("#cancelModal").addEventListener("click",closeModal);
+$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
+$("#clientSearch").addEventListener("input",renderClients);
+$("#bookingSearch").addEventListener("input",renderBookings);$("#bookingStatus").addEventListener("change",renderBookings);$("#bookingDateFilter").addEventListener("change",renderBookings);
+$("#availabilityDate").value=todayISO();$("#availabilityDate").addEventListener("change",renderAvailability);
+$("#menuToggle").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+  </script>
 </body>
 </html>
